@@ -1,26 +1,25 @@
-// Empty desk mug text entry — CAP 160, target 110-158, one witty message.
-// Candidate pool: 10 drafted mug texts including handle-out-for-the-coroner,
-// lanyard and water cooler, coaster identification, vending-machine receipt,
-// "only thing you've put in me is a sigh", ceramic memorial, 12:04 meeting,
-// do-you-still-love-me pen holder, rim open toward the kettle, and four walks
-// past to the coffee machine.
-// Pairwise ranking on specificity, twist, numbers, scene, memorability, voice.
-// Runner-up #8 had the killer pen-holder fear but no concrete betrayal.
-// Runner-up #3 shared that fear yet read like a status email, not a text.
-// Runner-up #7 had the sharpest office detail (12:04 meeting, grinder) but
-// no dread of being replaced by stationery.
-// Winner #10 wins by combining all of it: 3 PM, empty since noon, four walks
-// past, the audible grinder, and the mug's flat "I am not a pen holder. Please."
-// Beats: timestamp -> duration -> specific betrayal -> overheard evidence ->
-// dignity collapsing into one-word plea. Dramatic, passive-aggressive, clean.
-// Revision pass: cut "on your way" and added "running" to the grinder so the
-// betrayal is more direct and the machine is audibly active right now.
-// Cap check: code-point length guard throws above CAP before any file write.
+// Coffeecup2 — CAP 160, aim 60-140, witty 3 PM empty-mug refill text.
+// Candidate pool of 10: 280 ml of morning personality, overheard "in a
+// minute", mug-years time scale, room-temperature status update, "after
+// lunch" faith, coaster identity crisis, cold-crater image, coffee memory,
+// 9 AM self vs 3 PM self, and nostalgic grinder listening.
+// Pairwise ranking on voice, absurdity, beg factor, and distance from v1.
+// Runner-up #6 ("identify as a coaster") was funny but too close to the
+// losing "not a pen holder" replacement-object joke.
+// Runner-up #10 (grinder nostalgia) reused v1's grinder detail outright.
+// Runner-up #9 (9 AM self vs 3 PM self) had a clever loop but ran convoluted.
+// Winner #1 wins on a fresh angle: flattery as a begging tactic, turning
+// the owner's morning self into a personality the mug wants to hold again.
+// Beats: 3 PM timestamp -> please -> exact 280 ml -> "morning personality"
+// -> "I'd like to do it again" as a deadpan refilled-mug request.
+// Revision pass: cut "It's ... and I'm empty" and "earlier, so could we maybe"
+// and add "Please." so it reads like an actual 3 PM text, not a paragraph.
+// Plain JS with node:fs; code-point guard throws above CAP before any write.
 // Output contract: /output/entry.txt gets text + newline; log "n/CAP" and text.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const CAP = 160;
-const text = "3 PM, empty since noon, and you've walked past me four times to the coffee machine. I can hear the grinder running. I am not a pen holder. Please.";
+const text = "3 PM. Please. I held 280 ml of your morning personality and I'd like to do it again.";
 
 const length = [...text].length;
 if (length > CAP) {
